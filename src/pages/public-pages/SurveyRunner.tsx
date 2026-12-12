@@ -1,4 +1,5 @@
 import QuestionRenderer from "@/components/survey/QuestionRenderer";
+import SurveyWizard from "@/components/survey/SurveyWizard";
 import { useSurvey } from "@/hooks/use-surveys";
 import { useState } from "react";
 import { useParams } from "react-router";
@@ -6,7 +7,6 @@ import { useParams } from "react-router";
 export default function SurveyRunner() {
   const { publicId } = useParams();
   const { data, isLoading, isError } = useSurvey(publicId || "");
-  const [currentValue, setCurrentValue] = useState<unknown>(undefined);
 
   if (isLoading)
     return <div className="p-8 text-center">Loading surveys...</div>;
@@ -16,27 +16,15 @@ export default function SurveyRunner() {
     );
   if (!data) return <div className="p-8 text-center">Survey not found.</div>;
 
-  const numQuestion = data.questions.find((q) => q.type === "multi");
-  // временная выборка для проверки работы рендерера
-
   return (
     <div className="p-8 max-w-2xl mx-auto">
       <h1 className="text-3xl font-bold mb-2">{data.title}</h1>
       <p className="text-muted-foreground mb-8">{data.description}</p>
-
-      {numQuestion ? (
-        <QuestionRenderer
-          question={numQuestion}
-          value={currentValue}
-          onChange={setCurrentValue}
-        />
-      ) : (
-        <p>No numeric question</p>
-      )}
-
-      <pre className="mt-4 p-4 bg-muted text-sm">
-        {JSON.stringify({ currentValue }, null, 2)}
-      </pre>
+      <SurveyWizard
+        allowBack={data.allowBack}
+        questions={data.questions}
+        onFinish={() => console.log("Тут хэндлсамбита нужно")}
+      />
     </div>
   );
 }
