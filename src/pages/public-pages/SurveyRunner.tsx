@@ -16,7 +16,7 @@ export default function SurveyRunner() {
     );
   if (!data) return <div className="p-8 text-center">Survey not found.</div>;
 
-  const numQuestion = data.questions.find((q) => q.type === "number");
+  const numQuestion = data.questions.find((q) => q.type === "multi");
   // временная выборка для проверки работы рендерера
 
   return (

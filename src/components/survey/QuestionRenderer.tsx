@@ -1,6 +1,8 @@
 import type { Question } from "@/types/survey";
 import TextQuestionField from "./questions/TextQuestion";
 import NumberQuestionField from "./questions/NumberQuestion";
+import SingleQuestionField from "./questions/SingleQuestion";
+import MultiQuestionField from "./questions/MultiQuestion";
 
 type QuestionRendererProps = {
   question: Question;
@@ -32,11 +34,23 @@ export default function QuestionRenderer({
           />
         );
       case "multi":
-        return <></>;
+        return (
+          <MultiQuestionField
+            question={question}
+            value={value as string[]}
+            onChange={onChange as (v: string[]) => void}
+          />
+        );
 
       case "single":
-        return <></>;
-      //проверка на исчерпываемость. Если добавим новый тип question, но не обработаем его в этом свитч кейса - выдаст ошибку
+        return (
+          <SingleQuestionField
+            question={question}
+            value={value as string}
+            onChange={onChange as (v: string) => void}
+          />
+        );
+      //проверка на исчерпываемость. Если добавим новый тип question, но не обработаем его в этом свитч кейсе - выдаст ошибку
       default: {
         const _exhaustiveCheck: never = question;
         return null;
