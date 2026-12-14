@@ -1,7 +1,5 @@
-import QuestionRenderer from "@/components/survey/QuestionRenderer";
 import SurveyWizard from "@/components/survey/SurveyWizard";
 import { useSurvey } from "@/hooks/use-surveys";
-import { useState } from "react";
 import { useParams } from "react-router";
 
 export default function SurveyRunner() {

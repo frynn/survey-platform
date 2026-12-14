@@ -39,30 +39,32 @@ export default function SurveyWizard({
   }
 
   return (
-    <div className="flex gap-4 mt-8">
+    <div className="flex flex-col gap-4 mt-8">
       <QuestionRenderer
         question={currentQuestion}
         value={currentValue}
         onChange={handleAnswerChange}
       />
-      <Button
-        type="button"
-        title="Next"
-        variant="default"
-        onClick={onClickNext}
-      >
-        Next
-      </Button>
-      {allowBack && currentIndex > 0 ? (
+      <div className="flex gap-4">
+        {allowBack && currentIndex > 0 ? (
+          <Button
+            type="button"
+            title="Back"
+            variant="default"
+            onClick={onClickBack}
+          >
+            Back
+          </Button>
+        ) : null}
         <Button
           type="button"
-          title="Back"
+          title="Next"
           variant="default"
-          onClick={onClickBack}
+          onClick={onClickNext}
         >
-          Back
+          Next
         </Button>
-      ) : null}
+      </div>
     </div>
   );
 }
