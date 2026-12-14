@@ -23,7 +23,9 @@ export default function SurveyRunner() {
       <SurveyWizard
         allowBack={data.allowBack}
         questions={data.questions}
-        onFinish={() => console.log("Тут хэндлсамбита нужно")}
+        onFinish={(finalAnswers) =>
+          console.log("Опрос пройден. Ответы: ", finalAnswers)
+        }
       />
     </div>
   );

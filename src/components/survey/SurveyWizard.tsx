@@ -26,7 +26,6 @@ export default function SurveyWizard({
 
   const onClickNext = () => {
     if (currentIndex === questions.length - 1) return onFinish(answers);
-
     setCurrentIndex((prev) => prev + 1);
   };
 
