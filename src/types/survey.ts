@@ -44,3 +44,10 @@ export interface Survey {
   questions: Question[];
   allowBack: boolean;
 }
+
+export type SurveyResponse = {
+  id: string;
+  surveyId: string;
+  answers: Record<string, unknown>;
+  submittedAt: string;
+};

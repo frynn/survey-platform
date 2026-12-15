@@ -40,11 +40,3 @@ export function buildSurveySchema(questions: Question[]) {
   const shape = Object.fromEntries(questions.map((q) => [q.id, ruleFor(q)]));
   return z.object(shape);
 }
-
-// ВРЕМЕННО, для спайка
-const schema = buildSurveySchema(MOCK_SURVEYS[0].questions);
-console.log("empty q-1:", schema.safeParse({ "q-1": "", "q-2": 5, "q-3": "" }));
-console.log(
-  "valid:",
-  schema.safeParse({ "q-1": "Google", "q-2": 5, "q-3": "" }),
-);

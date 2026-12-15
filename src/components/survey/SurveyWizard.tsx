@@ -1,31 +1,44 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import QuestionRenderer from "./QuestionRenderer";
 import type { Question } from "@/types/survey";
 import { Button } from "../ui/button";
+import { buildSurveySchema } from "@/lib/build-survey-schema";
+import { useForm, Controller } from "react-hook-form";
+import type { Resolver } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 type SurveyWizardProps = {
   allowBack: boolean;
   questions: Question[];
   onFinish: (v: Record<string, unknown>) => void;
+  isSubmitting?: boolean;
 };
 
 export default function SurveyWizard({
   allowBack,
   questions,
   onFinish,
+  isSubmitting,
 }: SurveyWizardProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, unknown>>({});
 
   const currentQuestion = questions[currentIndex];
-  const currentValue = answers[currentQuestion.id];
+  const isLast = currentIndex === questions.length - 1;
 
-  const handleAnswerChange = (newValue: unknown) => {
-    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: newValue }));
-  };
+  const schema = useMemo(() => buildSurveySchema(questions), [questions]);
 
-  const onClickNext = () => {
-    if (currentIndex === questions.length - 1) return onFinish(answers);
+  const form = useForm<Record<string, unknown>>({
+    resolver: zodResolver(schema) as Resolver<Record<string, unknown>>,
+    mode: "onTouched",
+  });
+
+  const onClickNext = async () => {
+    const isValid = await form.trigger(currentQuestion.id);
+    if (!isValid) return;
+    if (currentIndex === questions.length - 1) {
+      form.handleSubmit(onFinish)();
+      return;
+    }
     setCurrentIndex((prev) => prev + 1);
   };
 
@@ -40,29 +53,37 @@ export default function SurveyWizard({
 
   return (
     <div className="flex flex-col gap-4 mt-8">
-      <QuestionRenderer
-        question={currentQuestion}
-        value={currentValue}
-        onChange={handleAnswerChange}
+      <Controller
+        control={form.control}
+        name={currentQuestion.id}
+        render={({ field, fieldState }) => (
+          <div>
+            <QuestionRenderer
+              question={currentQuestion}
+              value={field.value}
+              onChange={field.onChange}
+            />
+            {fieldState.error?.message && (
+              <p className="text-sm text-red-500 mt-2">
+                {fieldState.error.message}
+              </p>
+            )}
+          </div>
+        )}
       />
-      <div className="flex gap-4">
-        {allowBack && currentIndex > 0 ? (
+      <div className="flex gap-2 mt-8">
+        {allowBack && currentIndex > 0 && (
           <Button
             type="button"
-            title="Back"
-            variant="default"
+            variant="outline"
             onClick={onClickBack}
+            disabled={isSubmitting}
           >
             Back
           </Button>
-        ) : null}
-        <Button
-          type="button"
-          title="Next"
-          variant="default"
-          onClick={onClickNext}
-        >
-          Next
+        )}
+        <Button type="button" onClick={onClickNext} disabled={isSubmitting}>
+          {isSubmitting ? "Submitting..." : isLast ? "Submit" : "Next"}
         </Button>
       </div>
     </div>
