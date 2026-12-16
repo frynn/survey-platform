@@ -73,7 +73,7 @@ Pressing Next runs `form.trigger(currentQuestion.id)`, not `form.trigger()`. Val
 **mode:** `"onTouched"` on useForm — the field doesn't show an error until the user touches it, then validates on every change.
 
 ## Project structure
-
+```
 src/
   components/
     survey/             wizard, question fields, renderer
@@ -85,6 +85,7 @@ src/
     admin-pages/        /dashboard/surveys
     public-pages/       /survey/:publicId
   types/                domain types (Question, Survey, ...)
+```
 
 ## Roadmap
 
